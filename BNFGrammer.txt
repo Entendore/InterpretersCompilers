@@ -1,0 +1,142 @@
+// Comments: Define single-line and multi-line comments for the program
+<comment> ::= "//" <char>*   // Single-line comment
+          | "/*" <char>* "*/" // Multi-line comment
+
+// A program consists of one or more statements
+<program> ::= <statement>+  // A program contains one or more statements
+
+// A statement can be any of the following:
+<statement> ::= <declaration>                  // Variable declaration
+            | <assignment>                   // Variable assignment
+            | <expressionStatement>         // Expression as a statement
+            | <returnStatement>             // Return statement
+            | <functionDeclaration>         // Function declaration
+            | <block>                        // Block of statements
+
+// Variable declaration: Declares a variable with or without initialization
+<declaration> ::= <type> <identifier> "=" <expression>  // Declare variable with initialization
+
+// Function declaration: Declares a function with parameters and a body
+<functionDeclaration> ::= "function" <identifier> "(" <argumentList> ")" <functionBody>
+
+// Function body consists of a list of statements
+<functionBody> ::= <statementList>
+
+// Function call: Call a function with arguments in parentheses
+<functionCall> ::= <identifier> "(" <argumentList> ")"
+
+// Function type: Define a function's input and output types
+<functionType> ::= "<" <type> ">" "(" <type> ("," <type>)* ")"  // Function type with multiple parameters
+
+// Closure: An anonymous function or a lambda expression
+<closure> ::= "function" <identifier> "(" <argumentList> ")" "{" <statementList> "}" 
+          | "function" "(" <argumentList> ")" "{" <statementList> "}" // Lambda function without a name
+
+// Parameter list: Can include regular parameters or function types as parameters
+<parameterList> ::= <parameter> ("," <parameter>)*               // Regular parameters
+                | <functionType> ("," <functionType>)*         // Function types as parameters
+
+// A regular parameter consists of a type followed by an identifier
+<parameter> ::= <type> <identifier>  // A regular parameter
+
+// Argument list: List of expressions passed to a function
+<argumentList> ::= <expression> ("," <expression>)*   
+
+// Statement list: A sequence of one or more statements, often inside a block
+<statementList> ::= <statement>+ 
+
+// Assignment: Assign a value to a variable (identifier)
+<assignment> ::= <identifier> "=" <expression>
+
+// Return statement: Returns an expression from a function
+<returnStatement> ::= "return" <expression>
+
+// Block: A group of statements enclosed by curly braces
+<block> ::= "{" <statementList> "}"
+
+// Expression: Can be various types such as identifiers, literals, binary/unary expressions, or function calls
+<expression> ::= <identifier>                    // An identifier (variable name)
+             | <literal>                        // A literal value (e.g., number, string)
+             | <complexLiteral>                 // A complex number literal
+             | <matrixLiteral>                  // A matrix literal
+             | <binaryExpression>               // A binary operation (e.g., a + b)
+             | <unaryExpression>                // A unary operation (e.g., !a)
+             | <functionCall>                   // A function call
+             | "(" <expression> ")"            // Parenthesized expression for precedence
+
+// Binary expression: Operations with two operands
+<binaryExpression> ::= <expression> <binaryOperator> <expression>
+
+// Unary expression: Operations with a single operand
+<unaryExpression> ::= <unaryOperator> <expression>
+
+// Recursion: Keywords for recursive function definitions
+<recursion> ::= "rec" "(" <argumentList> ")"  "=>" <type> <recursionBody>                    // Recursion with arguments
+          | "recurse" "(" <argumentList> ")"  "=>" <type> <recursionBody>                    // Another recursion keyword
+          | "r" "(" <argumentList> ")" "=>" <type> <recursionBody>  // Recursive function with return type
+
+// The body of a recursive function, which contains statements
+<recursionBody> ::= <statementList> 
+
+// Pattern matching for function argument patterns
+<pattern> ::= "pattern" <parameterList> "->" <expression> "=" <statement> 
+
+// Identifier: Any sequence of alphanumeric characters starting with a letter or underscore
+<identifier> ::= [a-zA-Z_][a-zA-Z0-9_]*
+
+// Data types: Various types like integers, floats, strings, booleans, complex numbers, matrices, and the var keyword
+<type> ::= "int"
+        | "float"
+        | "string"
+        | "bool"
+        | "complex"
+        | "matrix"
+        | "var"  // var for automatic type inference
+
+// Literals: Values for different data types
+<literal> ::= <intLiteral>         // Integer literal
+          | <floatLiteral>       // Floating-point literal
+          | <stringLiteral>      // String literal
+          | <boolLiteral>        // Boolean literal
+          | <sliceLiteral>       // Slice of an array
+          | <structLiteral>      // Struct literal
+
+// Slice literal: A slice of an array, possibly with a range
+<sliceLiteral> ::= <identifier> "[" <sliceRange> "]"  // Slice of an array
+<sliceRange> ::= <expression> ":" <expression>   // Slice with start and end
+             | <expression> ":"            // Slice from start to end
+             | ":" <expression>            // Slice from start to the end
+             | ":"                        // Slice the whole array
+
+// Integer literal: A sequence of digits
+<intLiteral> ::= [0-9]+
+
+// Float literal: A decimal number with a fractional part
+<floatLiteral> ::= [0-9]+"." [0-9]+
+
+// String literal: A sequence of characters enclosed in double quotes
+<stringLiteral> ::= "\"" <char>* "\""
+
+// Boolean literal: The values true or false
+<boolLiteral> ::= "true"
+              | "false"
+
+// Binary operators: Mathematical, logical, and comparison operators
+<binaryOperator> ::= "+" | "-"   // Addition and subtraction
+                 | "*" | "/"   // Multiplication and division
+                 | "&&" | "||" // Logical AND and OR
+                 | "==" | "!=" // Equality and inequality comparison
+                 | "<" | ">"   // Relational operators
+
+// Unary operators: Logical negation and negation of values
+<unaryOperator> ::= "!" | "-"  // Logical NOT and negation
+
+// Complex number literal: A float followed by an imaginary part (e.g., 3.14+2.71i)
+<complexLiteral> ::= <floatLiteral> "+" <floatLiteral>"i"
+                 | <floatLiteral> "-" <floatLiteral>"i"
+
+// Matrix literal: A matrix with rows and columns enclosed in braces
+<matrixLiteral> ::= "{" <row> ("," <row>)* "}"
+
+// Row inside the matrix: A list of expressions separated by commas
+<row> ::= "{" <expression> ("," <expression>)* "}"
